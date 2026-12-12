@@ -13,8 +13,15 @@ fn android_main(app: AndroidApp) {
     let files = app
         .internal_data_path()
         .expect("the app has no internal files directory");
+    // With no launch file, play offline under this name.
+    let launch_file = files.join(LAUNCH_FILE);
+    let args = if launch_file.exists() {
+        LaunchArgs::from_file(&launch_file)
+    } else {
+        LaunchArgs::from_words("--username Steve").expect("valid launch arguments")
+    };
     pomme_client::run(
-        LaunchArgs::from_file(&files.join(LAUNCH_FILE)),
+        args,
         Platform {
             data_root: Some(files.to_path_buf()),
             android_app: app,
