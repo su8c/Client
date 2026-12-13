@@ -18,7 +18,7 @@ fn android_main(app: AndroidApp) {
     let args = if launch_file.exists() {
         LaunchArgs::from_file(&launch_file)
     } else {
-        LaunchArgs::from_words("--username AAA launch arguments")
+        LaunchArgs::from_words("--username Stevee").expect("valid launch arguments")
     };
     pomme_client::run(
         args,
